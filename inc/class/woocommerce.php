@@ -48,9 +48,11 @@ add_action( 'wp_enqueue_scripts', 'dostart_woocommerce_scripts' );
 if ( ! function_exists('dostart_cart_link') ) {
 
     function dostart_cart_link() {
+        // The cart is not loaded on every request (REST, cron, some error pages).
+        $cart_count = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0;
         ?>    
         <a class="cart-contents" href="<?php echo esc_url(wc_get_cart_url()); ?>" title="<?php esc_attr_e('View your shopping cart', 'dostart'); ?>">
-            <i class="fa fa-shopping-bag"><span class="count"><?php echo wp_kses_data(WC()->cart->get_cart_contents_count()); ?></span></i>
+            <i class="fa fa-shopping-bag"><span class="count"><?php echo wp_kses_data($cart_count); ?></span></i>
             <!-- <div class="amount-cart"><?php // echo wp_kses_data(WC()->cart->get_cart_subtotal()); ?></div>  -->
         </a>
         <?php
