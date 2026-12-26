@@ -12,8 +12,9 @@
 if ( ! defined('ABSPATH') ) {
     exit; // Exit if accessed directly.
 }
-$widget_layout = get_post_meta( get_the_ID(), 'dostart-widget-status', true );
-$footer_layout = get_post_meta( get_the_ID(), 'dostart-footer-status', true );
+// Page settings apply to single posts and pages only, not to the first post of a list.
+$widget_layout = is_singular() ? get_post_meta( get_queried_object_id(), 'dostart-widget-status', true ) : '';
+$footer_layout = is_singular() ? get_post_meta( get_queried_object_id(), 'dostart-footer-status', true ) : '';
 
 ?>
 
@@ -53,45 +54,45 @@ $footer_layout = get_post_meta( get_the_ID(), 'dostart-footer-status', true );
                             ?>
                            <!-- facebook -->
                            <?php if ( ! empty($social_facebook) ) : ?>
-                               <li><a target="<?php echo esc_attr($target_blank); ?>" href="<?php echo esc_url($social_facebook); ?>">
+                               <li><a target="<?php echo esc_attr($target_blank); ?>" href="<?php echo esc_url($social_facebook); ?>" aria-label="<?php esc_attr_e('Facebook', 'dostart'); ?>">
                                   <i class="fab fa-facebook-f"></i>
                                 </a></li>
                            <?php endif ?>
 
                             <!-- twitter -->
                            <?php if ( ! empty($social_twitter) ) : ?>
-                               <li><a target="<?php echo esc_attr($target_blank); ?>" href="<?php echo esc_url($social_twitter); ?>">
+                               <li><a target="<?php echo esc_attr($target_blank); ?>" href="<?php echo esc_url($social_twitter); ?>" aria-label="<?php esc_attr_e('Twitter', 'dostart'); ?>">
                                   <i class="fab fa-twitter"></i></a></li>
                            <?php endif ?>
 
                             <!-- youtube -->
                            <?php if ( ! empty($social_youtube) ) : ?>
-                               <li><a target="<?php echo esc_attr($target_blank); ?>" href="<?php echo esc_url($social_youtube); ?>">
+                               <li><a target="<?php echo esc_attr($target_blank); ?>" href="<?php echo esc_url($social_youtube); ?>" aria-label="<?php esc_attr_e('Youtube', 'dostart'); ?>">
                                 <i class="fab fa-youtube"></i></a></li>
                            <?php endif ?>
 
                            <!-- pinterest -->
                            <?php if ( ! empty($social_pinteres) ) : ?>
-                               <li><a target="<?php echo esc_attr($target_blank); ?>" href="<?php echo esc_url($social_pinteres); ?>">
+                               <li><a target="<?php echo esc_attr($target_blank); ?>" href="<?php echo esc_url($social_pinteres); ?>" aria-label="<?php esc_attr_e('Pinterest', 'dostart'); ?>">
                                 <i class="fab fa-pinterest"></i></a></li>
                            <?php endif ?>
 
                            <!-- behance -->
                            <?php if ( ! empty($social_behance) ) : ?>
-                               <li><a target="<?php echo esc_attr($target_blank); ?>" href="<?php echo esc_url($social_behance); ?>">
+                               <li><a target="<?php echo esc_attr($target_blank); ?>" href="<?php echo esc_url($social_behance); ?>" aria-label="<?php esc_attr_e('Behance', 'dostart'); ?>">
                                 <i class="fab fa-behance"></i></a></li>
                            <?php endif ?>
 
                            <!-- linkedin -->
                            <?php if ( ! empty($social_linkedin) ) : ?>
-                               <li><a target="<?php echo esc_attr($target_blank); ?>" href="<?php echo esc_url($social_linkedin); ?>">
+                               <li><a target="<?php echo esc_attr($target_blank); ?>" href="<?php echo esc_url($social_linkedin); ?>" aria-label="<?php esc_attr_e('Linkedin', 'dostart'); ?>">
                                 <i class="fab fa-linkedin-in"></i></a></li>
                            <?php endif ?>
 
 
                            <!-- linkedin -->
                            <?php if ( ! empty($social_instagram) ) : ?>
-                               <li><a target="<?php echo esc_attr($target_blank); ?>" href="<?php echo esc_url($social_instagram); ?>">
+                               <li><a target="<?php echo esc_attr($target_blank); ?>" href="<?php echo esc_url($social_instagram); ?>" aria-label="<?php esc_attr_e('Instagram', 'dostart'); ?>">
                                 <i class="fab fa-instagram"></i></a></li>
                            <?php endif ?>
 
@@ -100,7 +101,7 @@ $footer_layout = get_post_meta( get_the_ID(), 'dostart-footer-status', true );
                       </div>
                       <div class="copyright-text">
                          <?php if ( empty(get_theme_mod('dostart_copyright_text')) ) : ?>
-                            <p> &copy; <?php echo esc_html_e(' Powered by ', 'dostart');?> <a rel="nofollow" target="_balnk" href="<?php echo esc_url('https://codepopular.com'); ?>"><?php esc_html_e('CodePopular', 'dostart');?></a> <?php echo esc_html(date_i18n(__('Y ', 'dostart'))); ?> </p>
+                            <p> &copy; <?php esc_html_e(' Powered by ', 'dostart');?> <a rel="nofollow" target="_blank" href="<?php echo esc_url('https://codepopular.com'); ?>"><?php esc_html_e('CodePopular', 'dostart');?></a> <?php echo esc_html(date_i18n(__('Y ', 'dostart'))); ?> </p>
                          <?php else : ?>
 
                             <?php echo wp_kses( get_theme_mod('dostart_copyright_text'), dostart_allowed_html()); ?>
@@ -117,7 +118,6 @@ $footer_layout = get_post_meta( get_the_ID(), 'dostart-footer-status', true );
 </div><!-- #page wrapper-->
 
 <div class="back-to-top"><i class="fa fa-angle-up"></i></div>
-</div><!-- #page -->
 <?php wp_footer();?>
 </body>
 </html>

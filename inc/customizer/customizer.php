@@ -216,6 +216,7 @@ if ( ! class_exists( 'Dostart_Customizer' ) ) {
 				array(
 					'default'           => '',
 					'sanitize_callback' => 'dostart_sanitize_switch',
+					'sanitize_js_callback' => 'dostart_switch_to_bool',
 					'transport'         => 'refresh',
 				)
 			);
@@ -668,7 +669,7 @@ if ( ! class_exists( 'Dostart_Customizer' ) ) {
 			$wp_customize->add_setting(
 				'dostart_blog_excerpt_length',
 				array(
-					'default'           => 42,
+					'default'           => 25,
 					'sanitize_callback' => 'absint',
 					'transport'         => 'refresh',
 				)
@@ -749,7 +750,7 @@ if ( ! class_exists( 'Dostart_Customizer' ) ) {
 			$wp_customize->add_setting(
 				'dostart_blog_related_post',
 				array(
-					'default'           => false,
+					'default'           => true,
 					'sanitize_callback' => 'wp_validate_boolean',
 					'transport'         => 'refresh',
 				)
@@ -783,7 +784,7 @@ if ( ! class_exists( 'Dostart_Customizer' ) ) {
 					'type'            => 'text',
 					'priority'        => 10,
 					'active_callback' => function() {
-						return get_theme_mod( 'dostart_blog_related_post', false );
+						return get_theme_mod( 'dostart_blog_related_post', true );
 					},
 				)
 			);
@@ -812,7 +813,7 @@ if ( ! class_exists( 'Dostart_Customizer' ) ) {
 					),
 					'priority'        => 10,
 					'active_callback' => function() {
-						return get_theme_mod( 'dostart_blog_related_post', false );
+						return get_theme_mod( 'dostart_blog_related_post', true );
 					},
 				)
 			);
@@ -842,7 +843,7 @@ if ( ! class_exists( 'Dostart_Customizer' ) ) {
 					),
 					'priority'        => 10,
 					'active_callback' => function() {
-						return get_theme_mod( 'dostart_blog_related_post', false );
+						return get_theme_mod( 'dostart_blog_related_post', true );
 					},
 				)
 			);
@@ -955,6 +956,16 @@ function dostart_sanitize_switch( $input ) {
 		return 'on';
 	}
 	return 'off';
+}
+
+/**
+ * Tell the Customizer checkbox whether an 'on'/'off' setting is on.
+ *
+ * @param mixed $value Saved value.
+ * @return bool
+ */
+function dostart_switch_to_bool( $value ) {
+	return 'on' === $value || true === $value;
 }
 
 /**

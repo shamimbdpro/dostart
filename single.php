@@ -13,8 +13,7 @@ if ( ! defined('ABSPATH') ) {
 $dostart_blog_details_post_navigation = get_theme_mod( 'dostart_blog_navigation_switch', true );
 $page_layout = get_theme_mod('dostart_blog_single_layout') ? get_theme_mod('dostart_blog_single_layout') : 'sidebar';
 
-global $wp;
-$current_url = home_url( add_query_arg( array(), $wp->request ) );
+$dostart_share_url = rawurlencode( get_permalink( get_queried_object_id() ) );
 
 get_header(); ?>
 
@@ -26,23 +25,25 @@ get_header(); ?>
                     while ( have_posts() ) :
                         the_post();
 
-                        do_action('before_single_post_content');
+                        do_action('dostart_before_single_post_content');
+                        do_action('before_single_post_content'); // Old name, kept for child themes.
 
                         get_template_part(
                             'template-parts/content',
                             get_post_format()
                         );
 
-                        do_action('after_single_post_content');
+                        do_action('after_single_post_content'); // Old name, kept for child themes.
+                        do_action('dostart_after_single_post_content');
 
                     ?>
 
                     <div class="dostart-post-share">
                         <h2><?php echo esc_html__('Like this article? Spread the word', 'dostart'); ?></h2>
-                        <a class="btn btn-icon btn-facebook" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=<?php echo esc_url($current_url);?>"><i class="fab fa-facebook"></i><span>Share</span></a>
-                        <a class="btn btn-icon btn-twitter" target="_blank" href="https://twitter.com/intent/tweet?url=<?php echo esc_url($current_url);?>"><i class="fab fa-twitter"></i><span>Share</span></a>
-                        <a class="btn btn-icon btn-pinterest" target="_blank" href="http://pinterest.com/pin/create/link/?url=<?php echo esc_url($current_url);?>"><i class="fab fa-pinterest"></i><span>Share</span></a>
-                        <a class="btn btn-icon btn-linkedin" target="_blank" href="https://www.linkedin.com/cws/share?url=<?php echo esc_url($current_url);?>"><i class="fab fa-linkedin"></i><span>Share</span></a>
+                        <a class="btn btn-icon btn-facebook" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=<?php echo esc_attr( $dostart_share_url ); ?>"><i class="fab fa-facebook"></i><span><?php esc_html_e( 'Share', 'dostart' ); ?></span></a>
+                        <a class="btn btn-icon btn-twitter" target="_blank" href="https://twitter.com/intent/tweet?url=<?php echo esc_attr( $dostart_share_url ); ?>"><i class="fab fa-twitter"></i><span><?php esc_html_e( 'Share', 'dostart' ); ?></span></a>
+                        <a class="btn btn-icon btn-pinterest" target="_blank" href="https://www.pinterest.com/pin/create/link/?url=<?php echo esc_attr( $dostart_share_url ); ?>"><i class="fab fa-pinterest"></i><span><?php esc_html_e( 'Share', 'dostart' ); ?></span></a>
+                        <a class="btn btn-icon btn-linkedin" target="_blank" href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo esc_attr( $dostart_share_url ); ?>"><i class="fab fa-linkedin"></i><span><?php esc_html_e( 'Share', 'dostart' ); ?></span></a>
                     </div>
 
                     <?php

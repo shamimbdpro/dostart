@@ -57,7 +57,7 @@ $dostart_excerpt_length = ! empty(get_theme_mod('dostart_blog_excerpt_length')) 
 				</div><!-- .entry-meta -->
 
                 <header class="entry-header">
-                    <h1><?php wp_title('', true); ?></h1>
+                    <h1><?php the_title(); ?></h1>
                 </header><!-- .entry-header -->
 				<div class="entry-content">
 					<?php
@@ -88,7 +88,7 @@ $dostart_excerpt_length = ! empty(get_theme_mod('dostart_blog_excerpt_length')) 
 
 				<?php if ( get_the_tags() ) : ?>
 					<div class="tags">
-						<?php the_tags($before = 'Tags: ', ' ', ''); ?>
+						<?php the_tags( esc_html__( 'Tags: ', 'dostart' ), ' ', '' ); ?>
 					</div>
 				<?php endif ?>
 
@@ -145,7 +145,7 @@ $dostart_excerpt_length = ! empty(get_theme_mod('dostart_blog_excerpt_length')) 
 					<?php the_title('<h3 class="entry-title"><a href="' . esc_url(get_permalink()) . '" rel="bookmark">', '</a></h3>'); ?>
 				</header><!-- .entry-header -->
 
-				<p><?php echo wp_trim_words(get_the_content(), $dostart_excerpt_length, '...'); ?></p>
+				<p><?php echo esc_html( wp_trim_words( strip_shortcodes( get_the_content() ), $dostart_excerpt_length, '...' ) ); ?></p>
 
 				<div class="excerpt-readmore">
 					<a href="<?php the_permalink(); ?>"><?php echo esc_html__('Read More', 'dostart'); ?></a>

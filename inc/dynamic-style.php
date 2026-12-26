@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined('ABSPATH') ) {
+    exit; // Exit if accessed directly.
+}
+
 /*
  * theme style
  */
@@ -81,9 +85,11 @@ if ( ! function_exists('dostart_dynamic_styles') ) {
         article a.dostart-btn {
             color: #fff;
         }
-         header{
-            background: url('<?php echo esc_url(header_image()); ?>');
+        <?php if ( get_header_image() ) : ?>
+        header{
+            background: url('<?php echo esc_url(get_header_image()); ?>');
         }
+        <?php endif; ?>
         body {
             font-family: <?php echo $font_family_css; ?>;
             font-size: <?php echo esc_attr($typography_font_size); ?>;

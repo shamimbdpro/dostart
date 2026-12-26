@@ -14,6 +14,10 @@
     
     menu = container.getElementsByTagName('ul')[0];
 
+    if ( ! menu ) {
+        return;
+    }
+
     // Get all the link elements within the menu.
     links    = menu.getElementsByTagName('a');
 

@@ -6,7 +6,8 @@
 
     "use strict";
 
-    jQuery(window).load(
+    jQuery(window).on(
+        'load',
         function () {
             jQuery(".preloader-wrapper").fadeOut();
         }

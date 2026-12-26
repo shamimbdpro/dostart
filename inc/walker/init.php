@@ -68,16 +68,21 @@ class Codepopular_Nav_Walker
         <?php esc_html_e('Template', 'dostart'); ?> | <small><?php esc_html_e('Theme Panel > My Library', 'dostart'); ?></small>
                 <select id="edit-menu-item-mega_template-<?php echo esc_attr($item->ID); ?>" class="widefat code edit-menu-item-custom" name="menu-item-mega_template[<?php echo esc_attr($item->ID); ?>]">
                     <option value="0"><?php esc_html_e('Select A Template', 'dostart'); ?></option>
-        <?php $templates_list   = get_posts(
-            array(
-				'post_type'   => 'post',
-				'numberposts' => -1,
-				'post_status' => 'publish',
-            )
-        );
+        <?php
+        // Query the list once per request, not once per menu item.
+        static $templates_list = null;
+        if ( null === $templates_list ) {
+            $templates_list = get_posts(
+                array(
+                    'post_type'   => 'post',
+                    'numberposts' => -1,
+                    'post_status' => 'publish',
+                )
+            );
+        }
         if ( ! empty($templates_list) ) {
             foreach ( $templates_list as $template ) {
-                $templates[ $template->ID ] = $template->post_title; ?>
+                ?>
                             <option value="<?php echo esc_attr($template->ID); ?>" <?php selected($item->mega_template, $template->ID); ?>><?php echo esc_html($template->post_title); ?>
                             </option>
             <?php }
@@ -151,6 +156,12 @@ class Codepopular_Nav_Walker
      * @return void
      */
     public function update_custom_nav_fields( $menu_id, $menu_item_db_id, $args ) {
+
+        // Only the Menus screen posts these fields. Without this check, saving a menu
+        // from the Customizer or from code would erase the mega menu settings.
+        if ( ! current_user_can( 'edit_theme_options' ) || ! isset( $_POST['menu-item-db-id'][ $menu_item_db_id ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked by wp-admin/nav-menus.php.
+            return;
+        }
 
         $check = array( 'template', 'mega_template', 'nolink', 'category_post', 'megamenu', 'megamenu_auto_width', 'megamenu_col', 'megamenu_heading', 'megamenu_widgetarea', 'icon' );
 

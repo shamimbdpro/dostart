@@ -1,8 +1,16 @@
 <?php
+
+if ( ! defined('ABSPATH') ) {
+    exit; // Exit if accessed directly.
+}
+
 if ( 1 != get_option('dostart_theme_notice') ) {
 	add_action(
 		'load-index.php',
 		function () {
+			if ( ! current_user_can('edit_theme_options') ) {
+				return;
+			}
 			add_action('admin_notices', 'codepopular_promotions');
 		}
 	);

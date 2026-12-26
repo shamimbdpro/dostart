@@ -18,15 +18,11 @@
                     _ajax_nonce: dostart_admin_notice_ajax_object.nonce,
                 },
                 success: function (data) {
-                    console.log(data.data.message);
                     if (data.success == true) {
                         $('.hideThemeNotice').hide('fast');
                     }
                 },
-                error: function (error) {
-                    console.log(error);
-
-                }
+                error: function () {}
             }
 
         )

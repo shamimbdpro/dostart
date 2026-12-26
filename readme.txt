@@ -1,10 +1,10 @@
-== Dostart==
+=== Dostart ===
 Contributors: codepopular
 Tags: custom-menu,blog, e-commerce, custom-colors, theme-options, right-sidebar, custom-background, custom-logo, featured-images, translation-ready
 Requires at least: 5.4
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 7.4
-Version: 1.2.1
+Version: 1.2.2
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,19 @@ All other resources and theme elements are licensed under the [GNU GPL](http://w
 
 
 == Changelog ==
+
+= Version 1.2.2 =
+* WordPress 7.2 and WooCommerce 11.4 compatibility check.
+* Fixed: Fatal error in the mega menu when a menu item shows a template or the latest posts of a category.
+* Fixed: Fatal error in the header cart when the WooCommerce cart is not loaded.
+* Fixed: Mega menu settings were erased when a menu was saved in the Customizer.
+* Fixed: Header, breadcrumb and footer settings of the first post were applied to blog and archive pages.
+* Fixed: The actions dostart_before_single_post_content and dostart_after_single_post_content did not run.
+* Fixed: The Related Post and Box Layouts options showed the wrong state in the Customizer.
+* Fixed: Comment title for posts with one comment, share links, and invalid HTML in the footer and archive pages.
+* Updated: WooCommerce checkout templates.
+* Security: Permission checks added for the theme notice and the post settings box.
+* Accessibility: One site title heading per page, and labels for the menu button and social icons.
 
 = Version 1.2.1 =
 * WordPress version 6.9 compatibility check.

@@ -28,8 +28,10 @@
   display: flex;
   margin: 3px 0px;
 
-  h1.site-title {
+  .site-title {
     font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
     margin: 0;
   }
 

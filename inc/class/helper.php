@@ -58,7 +58,7 @@ function dostart_related_posts() {
 											</a>
 											<ul class="dostart-blog-item-meta">
 												<li class="blog-meta-info">
-													<a href="<?php echo esc_url(get_author_posts_url(get_the_author_meta('ID'))); ?>/">
+													<a href="<?php echo esc_url(get_author_posts_url(get_the_author_meta('ID'))); ?>">
 														<?php echo get_avatar(get_the_author_meta('ID'), 32); ?><?php the_author(); ?></a>
 												</li>
 												<li class="blog-item-date"><?php the_time('F j, Y'); ?></li>
@@ -104,7 +104,7 @@ function dostart_breadcrumb_display() { ?>
 								} elseif ( is_home() ) {
 									$title = ! empty(get_theme_mod('dostart_blog_or_archive_title')) ? get_theme_mod('dostart_blog_or_archive_title') : $title = wp_title('', false);
 								} elseif ( is_front_page() ) {
-									$title = single_post_title();
+									$title = single_post_title('', false);
 								} else {
 									$title = wp_title('', false);
 								}

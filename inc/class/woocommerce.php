@@ -39,7 +39,7 @@ add_action( 'after_setup_theme', 'dostart_woocommerce_setup' );
  */
 function dostart_woocommerce_scripts() {
 
-	wp_enqueue_style( 'dostart-woocommerce-style', get_template_directory_uri() . '/assets/css/woocommerce.min.css' );
+	wp_enqueue_style( 'dostart-woocommerce-style', get_template_directory_uri() . '/assets/css/woocommerce.min.css', array(), DOSTART_THEME_VERSION );
 }
 add_action( 'wp_enqueue_scripts', 'dostart_woocommerce_scripts' );
 

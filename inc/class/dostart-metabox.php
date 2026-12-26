@@ -22,7 +22,7 @@ class Dostart_Meta
             $screens = array( 'post', 'page' );
 
             foreach ( $screens as $screen ) {
-                add_meta_box("dostart_settings_meta_box", "Dostart Settings", array( $this, 'dostart_meta_box_callback' ), $screen, "side", "high");
+                add_meta_box("dostart_settings_meta_box", esc_html__( 'Dostart Settings', 'dostart' ), array( $this, 'dostart_meta_box_callback' ), $screen, "side", "high");
             }
         });
 
@@ -47,7 +47,7 @@ class Dostart_Meta
 
         <div class="dostart-meta-status">
             <label for="dostart-header-status">
-                <input type="checkbox" id="dosart-header-status" name="dostart-header-status" value="disabled" <?php checked($header_meta, 'disabled'); ?> />
+                <input type="checkbox" id="dostart-header-status" name="dostart-header-status" value="disabled" <?php checked($header_meta, 'disabled'); ?> />
                 <?php esc_html_e('Disable Header', 'dostart'); ?>
             </label>
         </div>
@@ -55,8 +55,8 @@ class Dostart_Meta
        <?php  $dostart_breadcrumb_meta = get_post_meta(get_the_ID(), 'dostart-breadcrumb-status', true); ?>
 
         <div class="dostart-meta-status">
-            <label for="dostart-breadcrumbs-status">
-                <input type="checkbox" id="dosart-breadcrumb-status" name="dostart-breadcrumb-status" value="disabled" <?php  checked($dostart_breadcrumb_meta, 'disabled'); ?> />
+            <label for="dostart-breadcrumb-status">
+                <input type="checkbox" id="dostart-breadcrumb-status" name="dostart-breadcrumb-status" value="disabled" <?php  checked($dostart_breadcrumb_meta, 'disabled'); ?> />
                 <?php  esc_html_e('Disable Breadcrumb', 'dostart'); ?>
             </label>
         </div>
@@ -66,7 +66,7 @@ class Dostart_Meta
 
         <div class="dostart-meta-status">
             <label for="dostart-widget-status">
-                <input type="checkbox" id="dosart-widget-status" name="dostart-widget-status" value="disabled" <?php checked($dostart_widget_meta, 'disabled'); ?> />
+                <input type="checkbox" id="dostart-widget-status" name="dostart-widget-status" value="disabled" <?php checked($dostart_widget_meta, 'disabled'); ?> />
                 <?php esc_html_e('Disable Widget', 'dostart'); ?>
             </label>
         </div>
@@ -76,7 +76,7 @@ class Dostart_Meta
 
         <div class="dostart-meta-status">
             <label for="dostart-footer-status">
-                <input type="checkbox" id="dosart-footer-status" name="dostart-footer-status" value="disabled" <?php checked($dostart_footer_meta, 'disabled'); ?> />
+                <input type="checkbox" id="dostart-footer-status" name="dostart-footer-status" value="disabled" <?php checked($dostart_footer_meta, 'disabled'); ?> />
                 <?php esc_html_e('Disable Footer', 'dostart'); ?>
             </label>
         </div>
@@ -96,12 +96,12 @@ class Dostart_Meta
 			$is_autosave = wp_is_post_autosave( $post_id );
 			$is_revision = wp_is_post_revision( $post_id );
 
-            $meta_nonce = isset($_POST['dostart_settings_meta_box_nonce']) ? $_POST['dostart_settings_meta_box_nonce'] : '';
+            $meta_nonce = isset($_POST['dostart_settings_meta_box_nonce']) ? $_POST['dostart_settings_meta_box_nonce'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- sanitized below.
 
 			$is_valid_nonce = ( wp_verify_nonce( sanitize_text_field( wp_unslash( $meta_nonce ) ), basename( __FILE__ ) ) ) ? true : false;
 
 			// Exits script depending on save status.
-			if ( $is_autosave || $is_revision || ! $is_valid_nonce ) {
+			if ( $is_autosave || $is_revision || ! $is_valid_nonce || ! current_user_can( 'edit_post', $post_id ) ) {
 				return;
 			}
 

@@ -37,7 +37,7 @@ $dostart_google_adsense_publisher_id = get_theme_mod( 'dostart_google_adsense_pu
         }
         gtag('js', new Date());
 
-        gtag('config', '<?php echo esc_attr($dostart_google_analytics_id); ?>');
+        gtag('config', '<?php echo esc_js($dostart_google_analytics_id); ?>');
     </script>  <?php // phpcs:ignore ?>
     <?php } ?>
 
@@ -61,7 +61,7 @@ $dostart_google_adsense_publisher_id = get_theme_mod( 'dostart_google_adsense_pu
     <div id="page-wrapper" class="site-wrapper <?php echo esc_attr('on' === get_theme_mod('dostart_theme_layout', '') ? 'box-layout' : ''); ?>">
         <a class="skip-link screen-reader-text" href="#content"><?php esc_html_e('Skip to content', 'dostart'); ?></a>
         <?php do_action('dostart_before_header');?>
-        <?php $header_layout = get_post_meta(get_the_ID(), 'dostart-header-status', true); ?>
+        <?php $header_layout = is_singular() ? get_post_meta(get_queried_object_id(), 'dostart-header-status', true) : ''; ?>
         <?php if ( 'disabled' !== $header_layout ) { ?>
             <header class="dostart-header-area">
                 <div class="container">
@@ -73,19 +73,19 @@ $dostart_google_adsense_publisher_id = get_theme_mod( 'dostart_google_adsense_pu
                                     the_custom_logo();
                                 } ?>
                                 <div class="site-text-logo">
-                                    <?php if ( is_front_page() && is_home() ) :  ?>
+                                    <?php if ( is_front_page() ) :  ?>
                                         <h1 class="site-title"><a href="<?php echo esc_url(home_url('/')); ?>" rel="home"><?php bloginfo('name'); ?></a></h1>
                                     <?php
                                     else :
                                     ?>
-                                        <h1 class="site-title"><a href="<?php echo esc_url(home_url('/')); ?>" rel="home"><?php bloginfo('name'); ?></a></h1>
+                                        <p class="site-title"><a href="<?php echo esc_url(home_url('/')); ?>" rel="home"><?php bloginfo('name'); ?></a></p>
                                     <?php endif; ?>
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-10 menu_col">
                             <div class="primary_header">
-                                <a href="#" class="toggle"><span></span></a>
+                                <a href="#" class="toggle" aria-label="<?php esc_attr_e('Menu', 'dostart'); ?>"><span></span></a>
                                 <div class="dostart-mainmenu">
                                     <nav class="nav-menu" id="site-navigation">
                                         <?php
@@ -142,7 +142,7 @@ $dostart_google_adsense_publisher_id = get_theme_mod( 'dostart_google_adsense_pu
         <?php do_action('dostart_after_header');?>
 
         <?php do_action('dostart_before_breadcrumb');?>
-        <?php $breadcrumb_status = get_post_meta(get_the_ID(), 'dostart-breadcrumb-status', true);
+        <?php $breadcrumb_status = is_singular() ? get_post_meta(get_queried_object_id(), 'dostart-breadcrumb-status', true) : '';
         if ( ! is_page_template('custom-homepage.php') || is_page_template('404.php') ) {
             if ( 'disabled' !== $breadcrumb_status ) {
                 dostart_breadcrumb_display();

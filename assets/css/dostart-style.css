@@ -788,8 +788,10 @@ input#wp-comment-cookies-consent {
   display: flex;
   margin: 3px 0px;
 }
-.site-text-logo h1.site-title {
+.site-text-logo .site-title {
   font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
   margin: 0;
 }
 

@@ -1,4 +1,8 @@
-<?php 
+<?php
+
+if ( ! defined('ABSPATH') ) {
+    exit; // Exit if accessed directly.
+}
 
 
 add_filter( 'comment_form_fields', 'dostart_comment_field_to_bottom' );
@@ -9,6 +13,9 @@ add_filter( 'comment_form_fields', 'dostart_comment_field_to_bottom' );
  * @return mixed
  */
 function dostart_comment_field_to_bottom( $fields ) {
+	if ( ! isset( $fields['comment'] ) ) {
+		return $fields;
+	}
 	$comment_field = $fields['comment'];
 	unset( $fields['comment'] );
 	$fields['comment'] = $comment_field;
@@ -24,19 +31,14 @@ add_action( 'wp_ajax_dostart_admin_notice_ajax_object_save', 'dostart_admin_noti
 function dostart_admin_notice_ajax_object_callback() {
    
 
-	$data = isset($_POST['data']) ? sanitize_text_field(wp_unslash($_POST['data'])) : array();
-	if ( $data ) {
-		
-		// Check valid request form user.
-		check_ajax_referer('dostart_theme_notice_status');
-	
-		update_option('dostart_theme_notice', $data);  
+	check_ajax_referer('dostart_theme_notice_status');
 
-		$response['message'] = 'sucess';
-		wp_send_json_success($response);
+	if ( ! current_user_can('edit_theme_options') ) {
+		wp_send_json_error( array( 'message' => 'forbidden' ), 403 );
 	}
 
-	wp_die();
+	update_option('dostart_theme_notice', 1);
+	wp_send_json_success( array( 'message' => 'success' ) );
 
 }
 

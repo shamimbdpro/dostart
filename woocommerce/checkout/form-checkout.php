@@ -12,7 +12,7 @@
  *
  * @see     https://docs.woocommerce.com/document/template-structure/
  * @package WooCommerce\Templates
- * @version 3.5.0
+ * @version 9.4.0
  */
 
 if ( ! defined('ABSPATH') ) {
@@ -28,7 +28,7 @@ if ( ! $checkout->is_registration_enabled() && $checkout->is_registration_requir
 }
 
 ?>
-<form name="checkout" method="post" class="checkout woocommerce-checkout" action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data">
+<form name="checkout" method="post" class="checkout woocommerce-checkout" action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data" aria-label="<?php echo esc_attr__( 'Checkout', 'woocommerce' ); //phpcs:ignore ?>">
 
     <?php if ( $checkout->get_checkout_fields() ) : ?>
 
@@ -47,6 +47,8 @@ if ( ! $checkout->is_registration_enabled() && $checkout->is_registration_requir
         <?php do_action('woocommerce_checkout_after_customer_details'); ?>
 
     <?php endif; ?>
+
+    <?php // The order review is printed in form-shipping.php, so it stays in the right column. ?>
 </form>
 
 <?php do_action('woocommerce_after_checkout_form', $checkout); ?>

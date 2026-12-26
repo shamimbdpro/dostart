@@ -11,7 +11,12 @@
  * @link https://codex.wordpress.org/Template_Hierarchy
  *
  * @package dostart
+ * @version 8.6.0
  */
+
+if ( ! defined('ABSPATH') ) {
+    exit; // Exit if accessed directly.
+}
 
 get_header(); ?>
 

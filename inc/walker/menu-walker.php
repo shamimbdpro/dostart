@@ -240,7 +240,7 @@ if ( ! class_exists('Dostart_Nav_Walker') ) {
 
             // Header style
 
-            if ( 0 === $depth && '' !== $item->category_post ) {
+            if ( 0 === $depth && '' !== $item->category_post && 'category' === $item->object ) {
                 global $post;
 
                 $output .= "\n<ul class=\"megamenu menu-col-4 sub-menu\">\n";
@@ -301,13 +301,10 @@ if ( ! class_exists('Dostart_Nav_Walker') ) {
 
                                   // Image args
                                   $img_args = array(
-									  'alt' => get_the_title(),
+									  'alt' => the_title_attribute( array( 'echo' => false ) ),
                                   );
-                                  if ( dostart_get_schema_markup('image') ) {
-                                      $img_args['itemprop'] = 'image';
-                                  }
 
-                                  $output .= '<a href="'. get_permalink() .'" title="'. get_the_title() .'" class="mega-post-link">';
+                                  $output .= '<a href="'. esc_url( get_permalink() ) .'" title="'. the_title_attribute( array( 'echo' => false ) ) .'" class="mega-post-link">';
 
                                   $output .= get_the_post_thumbnail(get_the_ID(), 'medium', $img_args);
 
@@ -360,7 +357,7 @@ if ( ! class_exists('Dostart_Nav_Walker') ) {
 
             // Down Arrows
             if ( ! empty($children_elements[ $element->$id_field ]) && (0 === $depth)
-                || '' !== $element->category_post
+                || ( '' !== $element->category_post && 'category' === $element->object )
             ) {
                 $element->classes[] = 'dropdown';
                 if ( true === get_theme_mod('dostart_menu_arrow_down', true) ) {

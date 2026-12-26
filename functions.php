@@ -88,9 +88,6 @@ if ( ! function_exists('dostart_theme_setup') ) :
         // Add theme support for selective refresh for widgets.
         add_theme_support('customize-selective-refresh-widgets');
 
-        // This theme styles the visual editor to resemble the theme style.
-        add_editor_style('assets/css/editor-dostart-style.css');
-
         add_theme_support("custom-header");
 
         /**
@@ -340,7 +337,9 @@ require DOSTART_THEME_DIR . '/inc/class/dostart-metabox.php';
 /**
  * Load Vendor.
  */
-require __DIR__ . '/vendor/autoload.php';
+if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
+    require __DIR__ . '/vendor/autoload.php';
+}
 
 
 /**
@@ -351,7 +350,7 @@ require __DIR__ . '/vendor/autoload.php';
 function appsero_init_tracker_dostart() {
 
     if ( ! class_exists( 'Appsero\Client' ) ) {
-      require_once __DIR__ . '/appsero/src/Client.php';
+        return;
     }
 
     $client = new Appsero\Client( 'e694735f-bc5b-41e5-bb50-b97852ea560a', 'Dostart', __FILE__ );
