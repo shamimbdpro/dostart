@@ -14,8 +14,9 @@ if ( ! defined('ABSPATH') ) {
     exit; // Exit if accessed directly.
 }
 
-$dostart_google_analytics_id = get_theme_mod( 'dostart_google_analytics_id' );
-$dostart_google_adsense_publisher_id = get_theme_mod( 'dostart_google_adsense_publisher_id' );
+// Hooked here and not in functions.php: child themes with their own copy of this file
+// print these scripts themselves, and would otherwise count every visit twice.
+add_action( 'wp_enqueue_scripts', 'dostart_enqueue_tracking_scripts' );
 
 ?>
 <!doctype html>
@@ -25,29 +26,6 @@ $dostart_google_adsense_publisher_id = get_theme_mod( 'dostart_google_adsense_pu
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?php wp_head(); ?>
-
-    <?php if ( $dostart_google_analytics_id ) {?>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo esc_attr($dostart_google_analytics_id); ?>"></script> <?php // phpcs:ignore ?>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-        gtag('js', new Date());
-
-        gtag('config', '<?php echo esc_js($dostart_google_analytics_id); ?>');
-    </script>  <?php // phpcs:ignore ?>
-    <?php } ?>
-
-    <?php if ( $dostart_google_adsense_publisher_id ) { ?>
-    <!-- Google Adsense Code -->
-    <script data-ad-client="ca-<?php echo esc_attr($dostart_google_adsense_publisher_id); ?>" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>  <?php // phpcs:ignore ?>
-    <!-- Google Adsense Code -->
-    <?php } ?>
-
-
 </head>
 
 <body <?php body_class(); ?>>

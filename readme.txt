@@ -4,7 +4,7 @@ Tags: custom-menu,blog, e-commerce, custom-colors, theme-options, right-sidebar,
 Requires at least: 5.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Version: 1.2.2
+Version: 1.2.3
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,10 +54,25 @@ Code licensed under MIT License
 License: MIT License
 Source:https://github.com/somewebmedia/hc-offcanvas-nav
 
+= Appsero Client =
+License: MIT License
+Source: https://github.com/Appsero/client
+
+= Breadcrumb Trail =
+License: GPLv2 or later
+Source: https://themehybrid.com/plugins/breadcrumb-trail
+
 All other resources and theme elements are licensed under the [GNU GPL](http://www.gnu.org/licenses/gpl-2.0.txt), version 2 or later.
 
 
 == Changelog ==
+
+= Version 1.2.3 =
+* Improved: Google Analytics and AdSense scripts are enqueued the WordPress way.
+* Improved: The breadcrumb area shows the real page title instead of the browser title.
+* Improved: The block editor uses the theme font and colors.
+* Improved: WooCommerce's own checkout templates are used, so the checkout stays up to date.
+* Removed: Unused image. License details added for the bundled libraries.
 
 = Version 1.2.2 =
 * WordPress 7.2 and WooCommerce 11.4 compatibility check.

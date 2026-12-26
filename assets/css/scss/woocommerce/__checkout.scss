@@ -61,3 +61,25 @@
 .woocommerce input.button {
   color: #fff;
 }
+
+/* Keep the order review in the right column, under the shipping fields. */
+@media (min-width: 769px) {
+  .woocommerce-checkout form.checkout #customer_details::before,
+  .woocommerce-checkout form.checkout #customer_details::after {
+    content: none;
+  }
+
+  .woocommerce-checkout form.checkout #customer_details .col-2,
+  .woocommerce-checkout form.checkout #order_review_heading,
+  .woocommerce-checkout form.checkout #order_review {
+    float: right;
+    clear: right;
+    width: 48%;
+  }
+
+  .woocommerce-checkout form.checkout::after {
+    clear: both;
+    content: "";
+    display: table;
+  }
+}

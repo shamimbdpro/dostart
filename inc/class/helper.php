@@ -85,6 +85,50 @@ function dostart_related_posts() {
 
 
 /**
+ * Title of the current page for the breadcrumb area.
+ *
+ * @return string Plain text.
+ */
+function dostart_get_page_title() {
+	$blog_title = get_theme_mod( 'dostart_blog_or_archive_title' );
+
+	if ( is_home() ) {
+		if ( $blog_title ) {
+			$title = $blog_title;
+		} else {
+			$title = is_front_page() ? __( 'Blog Posts', 'dostart' ) : single_post_title( '', false );
+		}
+	} elseif ( is_search() ) {
+		/* translators: %s: search term. */
+		$title = sprintf( __( 'Search results for: %s', 'dostart' ), get_search_query( false ) );
+	} elseif ( is_404() ) {
+		$title = __( 'Page not found', 'dostart' );
+	} elseif ( function_exists( 'is_shop' ) && is_shop() ) {
+		$title = woocommerce_page_title( false );
+	} elseif ( is_singular() ) {
+		$title = single_post_title( '', false );
+	} elseif ( is_category() || is_tag() || is_tax() ) {
+		$title = single_term_title( '', false );
+	} elseif ( is_post_type_archive() ) {
+		$title = post_type_archive_title( '', false );
+	} elseif ( is_author() ) {
+		$title = get_the_author_meta( 'display_name', get_queried_object_id() );
+	} else {
+		$title = get_the_archive_title();
+	}
+
+	/**
+	 * Filters the title in the breadcrumb area.
+	 *
+	 * @param string $title Page title.
+	 */
+	$title = apply_filters( 'dostart_page_title', (string) $title );
+
+	return html_entity_decode( wp_strip_all_tags( $title ), ENT_QUOTES, get_bloginfo( 'charset' ) );
+}
+
+
+/**
  * Display Blog breadcrumb
  * @return string
  */
@@ -99,16 +143,7 @@ function dostart_breadcrumb_display() { ?>
 						<div class="breadcrumb-inner-content">
 							<h1>
 								<?php
-								if ( is_home() && is_front_page() ) {
-									$title = ! empty(get_theme_mod('dostart_blog_or_archive_title')) ? get_theme_mod('dostart_blog_or_archive_title') : esc_html__('Blog Posts', 'dostart');
-								} elseif ( is_home() ) {
-									$title = ! empty(get_theme_mod('dostart_blog_or_archive_title')) ? get_theme_mod('dostart_blog_or_archive_title') : $title = wp_title('', false);
-								} elseif ( is_front_page() ) {
-									$title = single_post_title('', false);
-								} else {
-									$title = wp_title('', false);
-								}
-								echo esc_html($title);
+								echo esc_html( dostart_get_page_title() );
 								?>
 							</h1>
 

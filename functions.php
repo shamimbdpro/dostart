@@ -123,6 +123,11 @@ if ( ! function_exists('dostart_theme_setup') ) :
         // Add support for responsive embedded content.
         add_theme_support( 'responsive-embeds' );
 
+        // Make the editor look like the front end. Child themes bring their own design.
+        if ( ! is_child_theme() ) {
+            add_editor_style( array_filter( array( dostart_google_fonts_url(), 'assets/css/editor-style.css' ) ) );
+        }
+
         /**
          * Post Excerpt Length
          **/
@@ -217,36 +222,91 @@ function dostart_load_style_and_scripts() {
 add_action('wp_enqueue_scripts', 'dostart_load_style_and_scripts');
 
 /**
+ * Google Analytics and AdSense scripts. Hooked from header.php.
+ */
+function dostart_enqueue_tracking_scripts() {
+    $analytics_id = get_theme_mod( 'dostart_google_analytics_id' );
+    $adsense_id   = get_theme_mod( 'dostart_google_adsense_publisher_id' );
+
+    // phpcs:disable WordPress.WP.EnqueuedResources.MissingVersion -- Google serves the current version.
+    if ( $analytics_id ) {
+        wp_enqueue_script( 'dostart-gtag', 'https://www.googletagmanager.com/gtag/js?id=' . rawurlencode( $analytics_id ), array(), null, array( 'strategy' => 'async' ) );
+        wp_add_inline_script(
+            'dostart-gtag',
+            'window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag("js", new Date()); gtag("config", ' . wp_json_encode( $analytics_id ) . ');',
+            'before'
+        );
+    }
+
+    if ( $adsense_id ) {
+        wp_enqueue_script( 'dostart-adsense', 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-' . rawurlencode( $adsense_id ), array(), null, array( 'strategy' => 'async' ) );
+    }
+    // phpcs:enable
+}
+
+/**
+ * Google Fonts URL for the font chosen in the Customizer.
+ *
+ * @return string Empty when the system font is used.
+ */
+function dostart_google_fonts_url() {
+    $font_family = get_theme_mod( 'dostart_typography_font_family', 'Source Sans Pro' );
+    if ( empty( $font_family ) ) {
+        return '';
+    }
+
+    return add_query_arg(
+        array(
+            'family'  => str_replace( ' ', '+', $font_family ) . ':300,400,500,600,700,800,900',
+            'display' => 'swap',
+        ),
+        'https://fonts.googleapis.com/css'
+    );
+}
+
+/**
  * Enqueue Google Fonts based on customizer selection
  */
 function dostart_enqueue_google_fonts() {
-	$font_family = get_theme_mod( 'dostart_typography_font_family', 'Source Sans Pro' );
-	
-	// If no font selected or default system font, don't enqueue
-	if ( empty( $font_family ) ) {
-		return;
-	}
-	
-	// Convert font name to Google Fonts URL format (replace spaces with +)
-	$font_url_name = str_replace( ' ', '+', $font_family );
-	
-	// Build Google Fonts URL
-	$font_url = add_query_arg(
-		array(
-			'family' => $font_url_name . ':300,400,500,600,700,800,900',
-			'display' => 'swap',
-		),
-		'https://fonts.googleapis.com/css'
-	);
-	
-	// Enqueue the Google Font
-	wp_enqueue_style(
-		'dostart-google-fonts',
-		$font_url,
-		array(),
-		DOSTART_THEME_VERSION
-	);
+    $font_url = dostart_google_fonts_url();
+    if ( $font_url ) {
+        wp_enqueue_style( 'dostart-google-fonts', $font_url, array(), DOSTART_THEME_VERSION );
+    }
 }
+
+/**
+ * Show the font and colors chosen in the Customizer in the block editor.
+ *
+ * @param array $settings Editor settings.
+ * @return array
+ */
+function dostart_editor_typography( $settings ) {
+    // A child theme has its own design, so leave its editor alone.
+    if ( is_child_theme() ) {
+        return $settings;
+    }
+
+    $font = get_theme_mod( 'dostart_typography_font_family', 'Source Sans Pro' );
+    $body = array(
+        'font-family' => $font ? '"' . $font . '", sans-serif' : '',
+        'font-size'   => get_theme_mod( 'dostart_typography_font_size', '16px' ),
+        'line-height' => get_theme_mod( 'dostart_typography_line_height', '1.5' ),
+        'color'       => get_theme_mod( 'dostart_typography_color', '#666666' ),
+    );
+    $css  = '';
+    foreach ( array_filter( $body ) as $property => $value ) {
+        $css .= $property . ':' . $value . ';';
+    }
+    $css   = 'body{' . $css . '}';
+    $title = get_theme_mod( 'dostart_theme_title_color', '' );
+    if ( $title ) {
+        $css .= 'h1,h2,h3,h4,h5,h6{color:' . $title . ';}';
+    }
+
+    $settings['styles'][] = array( 'css' => wp_strip_all_tags( $css ) );
+    return $settings;
+}
+add_filter( 'block_editor_settings_all', 'dostart_editor_typography' );
 
 function dostart_load_admin_script_callback() {
     $dir = DOSTART_THEME_URI;
